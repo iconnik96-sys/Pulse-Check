@@ -1,0 +1,20 @@
+# Environment files
+.env
+backend/.env
+frontend/.env
+
+# Backend build & IDE
+backend/target/
+*.iml
+.idea/
+.vscode/
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
