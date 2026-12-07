@@ -81,11 +81,17 @@ export function LandingPage() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
+              to="/demo"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700"
+            >
+              <span>View Live Demo</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
               to="/register"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-slate-900 text-white text-sm font-medium hover:bg-slate-800"
             >
               <span>Get Started</span>
-              <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/login"

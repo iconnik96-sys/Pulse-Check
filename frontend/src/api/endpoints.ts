@@ -1,6 +1,7 @@
 import { apiRequest } from './client';
 import type {
   DashboardSummary,
+  DemoDashboardResponse,
   Incident,
   Monitor,
   MonitorRequest,
@@ -92,4 +93,28 @@ export function updateSettings(payload: UpdateSettingsRequest) {
     method: 'PUT',
     body: JSON.stringify(payload),
   });
+}
+
+export function fetchDemoDashboard() {
+  return apiRequest<DemoDashboardResponse>('/api/demo/dashboard');
+}
+
+export function fetchDemoMonitor(id: number) {
+  return apiRequest<Monitor>(`/api/demo/monitors/${id}`);
+}
+
+export function fetchDemoMonitorUptime(id: number) {
+  return apiRequest<UptimeSummary>(`/api/demo/monitors/${id}/uptime`);
+}
+
+export function fetchDemoMonitorResponseTimes(id: number, range = '24h') {
+  return apiRequest<ResponseTimePoint[]>(
+    `/api/demo/monitors/${id}/response-times?range=${encodeURIComponent(range)}`
+  );
+}
+
+export function fetchDemoMonitorHistory(id: number, page = 0, size = 15, range = '24h') {
+  return apiRequest<PagedResponse<MonitoringResult>>(
+    `/api/demo/monitors/${id}/history?page=${page}&size=${size}&range=${encodeURIComponent(range)}`
+  );
 }

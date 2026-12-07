@@ -110,18 +110,25 @@ export function LoginPage() {
           </button>
         </form>
 
-        <div className="mt-4 text-center">
-          <button
-            type="button"
-            onClick={() => {
-              setResetMode(!resetMode);
-              setError(null);
-              setMessage(null);
-            }}
-            className="text-xs text-slate-600 hover:text-slate-900 underline"
-          >
-            {resetMode ? 'Back to sign in' : 'Forgot your password?'}
-          </button>
+        <div className="mt-4 text-center space-y-2">
+          <div>
+            <button
+              type="button"
+              onClick={() => {
+                setResetMode(!resetMode);
+                setError(null);
+                setMessage(null);
+              }}
+              className="text-xs text-slate-600 hover:text-slate-900 underline"
+            >
+              {resetMode ? 'Back to sign in' : 'Forgot your password?'}
+            </button>
+          </div>
+          <div className="pt-2 border-t border-slate-100">
+            <Link to="/demo" className="text-xs font-medium text-emerald-700 hover:underline">
+              Recruiter? View Live Read-Only Demo (No Login)
+            </Link>
+          </div>
         </div>
       </div>
     </div>

@@ -104,6 +104,13 @@ export interface UpdateSettingsRequest {
   alertEmail: string;
 }
 
+export interface DemoDashboardResponse {
+  configured: boolean;
+  summary: DashboardSummary | null;
+  monitors: Monitor[];
+  recentIncidents: Incident[];
+}
+
 export interface ChangePasswordRequest {
   currentPassword: string;
   newPassword: string;

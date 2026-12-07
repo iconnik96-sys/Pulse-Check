@@ -107,3 +107,15 @@ Registration, login, password reset, and session management are handled by **Sup
 - **Response (`200 OK`):** Updated `SettingsResponse`.
 
 *(Password updates and resets are handled via Supabase Auth in the frontend.)*
+
+---
+
+## 7. Public Read-Only Recruiter Demo (No Auth Required)
+
+When `DEMO_USER_EMAIL` is configured on the backend, these `GET` endpoints expose read-only monitoring data for that single showcase account without requiring a JWT:
+
+- `GET /api/demo/dashboard` — Returns `{ configured, summary, monitors, recentIncidents }`.
+- `GET /api/demo/monitors/{id}` — Returns `MonitorResponse` (returns `404` for any monitor not owned by the demo account).
+- `GET /api/demo/monitors/{id}/uptime` — Returns 24h/7d/30d uptime summary.
+- `GET /api/demo/monitors/{id}/response-times?range=24h` — Returns chronological response-time points.
+- `GET /api/demo/monitors/{id}/history?page=0&size=15&range=24h` — Returns paginated check history.
