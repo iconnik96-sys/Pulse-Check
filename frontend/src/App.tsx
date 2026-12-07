@@ -11,6 +11,8 @@ import { MonitorDetailPage } from './pages/MonitorDetailPage';
 import { IncidentsPage } from './pages/IncidentsPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { DemoPage } from './pages/DemoPage';
+import { DemoMonitorsPage } from './pages/DemoMonitorsPage';
+import { DemoIncidentsPage } from './pages/DemoIncidentsPage';
 import { DemoMonitorDetailPage } from './pages/DemoMonitorDetailPage';
 
 export function App() {
@@ -22,7 +24,9 @@ export function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/demo" element={<DemoPage />} />
+          <Route path="/demo/monitors" element={<DemoMonitorsPage />} />
           <Route path="/demo/monitors/:id" element={<DemoMonitorDetailPage />} />
+          <Route path="/demo/incidents" element={<DemoIncidentsPage />} />
 
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<DashboardPage />} />
